@@ -14,7 +14,7 @@ mkdir "$tmp/tools"
 cp "$here/check-public-safe.sh" "$tmp/tools/"
 git -C "$tmp" init --quiet
 
-ip() { local IFS=.; printf '%s' "$*"; }
+ip() { printf '%s\n' "$@" | paste -s -d . -; }
 
 fail=0
 expect() { # <caught|clean> <label> <line>
