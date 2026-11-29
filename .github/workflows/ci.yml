@@ -38,6 +38,9 @@ jobs:
       - name: shellcheck
         run: shellcheck -S warning tools/*.sh
 
+      - name: test the public-safety check
+        run: ./tools/test-check-public-safe.sh
+
       # This repository is public and its findings are written against a live
       # game server, so an operator identifier or an internal address is easy to
       # paste in unnoticed. Guard it in CI rather than by convention.
