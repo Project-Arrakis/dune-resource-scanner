@@ -10,6 +10,11 @@ This project has not yet cut a tagged release; entries are grouped under
 
 ### Fixed
 
+- `tools/check-public-safe.sh` never matched a four-part address in the RFC1918
+  10/8 block, missed any private address followed by a sentence-ending period,
+  and flagged three-part numbers beginning with 10. All three RFC1918 ranges are
+  now matched as four-part addresses, and `tools/test-check-public-safe.sh` runs
+  in CI to keep it that way.
 - `ValidTransform` now rejects denormal / sub-micrometre non-zero coordinates,
   `Inf` on any axis, and out-of-world `Z` (previously only X and Y were
   bounded, so any finite garbage `Z` passed). Uninitialized memory reading as

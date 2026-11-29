@@ -24,9 +24,12 @@ report() { # <label> <grep-args...>
 # Player identifiers: the game's FLS handles render as Name#12345.
 report 'player identifier (Name#NNNN)' '[A-Za-z][A-Za-z0-9_]{2,}#[0-9]{4,}'
 
-# RFC1918 addresses: internal topology.
-report 'private IPv4 address' '(^|[^0-9.])(192\.168|10)\.[0-9]{1,3}\.[0-9]{1,3}([^0-9.]|$)'
-report 'private IPv4 address (172.16/12)' '(^|[^0-9.])172\.(1[6-9]|2[0-9]|3[01])\.[0-9]{1,3}\.[0-9]{1,3}([^0-9.]|$)'
+# RFC1918 addresses: internal topology. Each prefix is spelled out to two octets
+# so that the shared tail always completes exactly four. The end boundary lets a
+# sentence-ending period through but rejects a fifth numeric part.
+end='([^0-9.]|\.([^0-9]|$)|$)'
+report 'private IPv4 address' '(^|[^0-9.])(192\.168|10\.[0-9]{1,3})(\.[0-9]{1,3}){2}'"$end"
+report 'private IPv4 address (172.16/12)' '(^|[^0-9.])172\.(1[6-9]|2[0-9]|3[01])(\.[0-9]{1,3}){2}'"$end"
 
 # Email addresses.
 report 'email address' '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
