@@ -72,3 +72,10 @@ jobs:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     with:
       paths: "findings/**/*.md README.md CHANGELOG.md CONTINUATION.md"
+
+  picture-size:
+    permissions:
+      contents: read
+    uses: Project-Arrakis/.github/.github/workflows/reusable-picture-size.yml@1879bfcdc6acb90157225ee26b9c795fa6c969f8 # merge commit of Project-Arrakis/.github#14
+    with:
+      tools-ref: 1879bfcdc6acb90157225ee26b9c795fa6c969f8
