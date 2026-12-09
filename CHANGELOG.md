@@ -8,6 +8,10 @@ This project has not yet cut a tagged release; entries are grouped under
 
 ## [Unreleased]
 
+### Added
+
+- `LICENSE`: the MIT licence (copyright "Project Arrakis contributors"), as in the organization's other public repositories (#55).
+
 ### Fixed
 
 - `tools/check-public-safe.sh` never matched a four-part address in the RFC1918
