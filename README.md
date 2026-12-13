@@ -90,3 +90,7 @@ cleanly into Discord. After editing it, run the PII guard before pushing:
 
 CI enforces this, plus `gofmt`, `go vet`, `go test -race`, shellcheck, and
 gitleaks/semgrep/trivy.
+
+## Credits
+
+dune-resource-scanner is part of [Project Arrakis](https://github.com/Project-Arrakis), created and maintained by Dark Dante ([yacketrj](https://github.com/yacketrj)) with contributions from the community. Please credit Dark Dante (yacketrj - Project Arrakis) as the original developer when sharing or redistributing the project, and when you use any part of its code or tooling in your own project.
