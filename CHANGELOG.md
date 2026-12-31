@@ -8,6 +8,10 @@ This project has not yet cut a tagged release; entries are grouped under
 
 ## [Unreleased]
 
+### Changed
+
+- Claude reviews each pull request (advisory). For contributors; nothing changes for users.
+
 ### Added
 
 - `LICENSE`: the MIT licence (copyright "Project Arrakis contributors"), as in the organization's other public repositories (#55).
